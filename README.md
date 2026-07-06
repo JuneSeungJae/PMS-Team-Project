@@ -51,7 +51,46 @@ cd PMS-all/PMS-schedul-member
 ./gradlew bootRun
 ```
 
-4. 브라우저에서 아래 경로로 접속할 수 있습니다.
+4. 브라우저에서 아래 주소로 접속합니다.
+
+- http://localhost:8080/login
+- http://localhost:8080/project/1/members
+- http://localhost:8080/project/1/tasks
+- http://localhost:8080/project/1/schedule
+
+## 실행 파일(빌드 산출물) 활용 방법
+개발 중에는 `bootRun`으로 실행할 수 있지만, 실제 배포나 테스트용으로는 Gradle이 생성한 실행 가능한 JAR 파일을 바로 사용할 수 있습니다.
+
+1. 프로젝트를 빌드합니다.
+
+```bash
+cd PMS-all/PMS-schedul-member
+./gradlew bootJar
+```
+
+2. 생성된 JAR 파일은 `build/libs` 폴더 아래에 생깁니다.
+   - 예: `build/libs/pms-schedul-member-0.0.1-SNAPSHOT.jar`
+
+3. 다음 명령으로 바로 실행할 수 있습니다.
+
+```bash
+java -jar build/libs/<생성된-jar-파일명>.jar
+```
+
+4. 실행 후 브라우저에서 아래 주소로 접속합니다.
+
+- http://localhost:8080/login
+- http://localhost:8080/project/1/members
+- http://localhost:8080/project/1/tasks
+- http://localhost:8080/project/1/schedule
+
+5. 로그인은 시드 계정으로 가능합니다.
+
+- hong / 1234
+- kim / 1234
+- lee / 1234
+
+> Windows 환경에서는 PowerShell에서도 `java -jar build/libs/<파일명>.jar`로 실행하면 됩니다.
 
 - /project/1/index
 - /project/1/members
